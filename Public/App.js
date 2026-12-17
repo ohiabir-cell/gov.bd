@@ -3,7 +3,7 @@
 // For local: http://localhost:3000
 // For Render: https://your-app.onrender.com
 // ==========================================
-const socket = io("http://localhost:3000");
+const socket = io("https://gov-bd-wh1u.onrender.com/");
 
 const btnYes = document.getElementById('btnYes');
 const btnNo = document.getElementById('btnNo');
