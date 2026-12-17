@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>জাতীয় তথ্য বাতায়ন | National Information Portal</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bd-green: #006a4e;
+            --bd-red: #f42a41;
+            --bd-bg: #f4f6f8;
+        }
+        body {
+            font-family: 'Noto Sans Bengali', sans-serif;
+            background-color: var(--bd-bg);
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+        .gov-header {
+            background-color: var(--bd-green);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .header-container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .seal {
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .seal img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .title-block h1 {
+            margin: 0;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+        .title-block p {
+            margin: 0;
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+        .container {
+            width: 90%;
+            max-width: 600px;
+            margin: 30px auto;
+        }
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .card-header {
+            background: #e9ecef;
+            padding: 15px 20px;
+            border-bottom: 2px solid var(--bd-green);
+        }
+        .card-header h2 {
+            margin: 0;
+            color: var(--bd-green);
+            font-size: 1.2rem;
+        }
+        .card-body {
+            padding: 25px;
+            text-align: center;
+        }
+        .instruction {
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        .captcha-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .captcha-btn {
+            padding: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .captcha-btn:hover {
+            background: #f0f0f0;
+            border-color: var(--bd-green);
+        }
+        .captcha-btn:disabled {
+            background: #e0e0e0;
+            cursor: not-allowed;
+            color: #777;
+        }
+        .spinner {
+            border: 4px solid rgba(0, 106, 78, 0.2);
+            border-top: 4px solid var(--bd-green);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            display: none;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .status-msg {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: var(--bd-green);
+            font-weight: bold;
+            display: none;
+        }
+        .install-btn {
+            background: var(--bd-green) !important;
+            color: white !important;
+            border: none !important;
+            margin-top: 20px;
+        }
+        .gov-footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="gov-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="seal">
+                    <img src="icon.png" alt="BD Flag">
+                </div>
+                <div class="title-block">
+                    <h1>জাতীয় তথ্য বাতায়ন</h1>
+                    <p>People's Republic of Bangladesh</p>
+                </div>
+            </div>
+            <div style="font-size: 0.8rem; text-align: right;">
+                <p>সরকারি প্রকাশনা</p>
+                <p>Gov. Publication</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="card">
+            <div class="card-header">
+                <h2>🔒 নিরাপত্তা যাচাই (Security Verification)</h2>
+            </div>
+            <div class="card-body">
+                <p class="instruction">
+                    আপনার ডিভাইসের অবস্থান অনুযায়ী সঠিক তথ্য প্রদানের জন্য অনুগ্রহ করে নিচের প্রশ্নের উত্তর দিন।<br>
+                    <small>(Please answer the question below to verify your device location for accurate data.)</small>
+                </p>
+
+                <div style="margin-bottom: 10px; font-weight: bold; color: #333;">
+                    আপনি কি বাংলাদেশকে ভালোবাসেন?
+                </div>
+                <div style="font-size: 0.9rem; color: #777; margin-bottom: 20px;">
+                    (Do you love Bangladesh?)
+                </div>
+
+                <div class="captcha-container">
+                    <button class="captcha-btn" id="btnYes">
+                        <span id="textYes">হ্যাঁ, ভালোবাসি (Yes, I Love It)</span>
+                        <div class="spinner" id="spinnerYes"></div>
+                    </button>
+                    <button class="captcha-btn" id="btnNo">
+                        <span id="textNo">না, ভালোবাসি না (No, I Don't)</span>
+                        <div class="spinner" id="spinnerNo"></div>
+                    </button>
+                </div>
+
+                <div id="statusMsg" class="status-msg">
+                    ✓ যাচাই সম্পন্ন (Verification Complete)
+                </div>
+
+                <button id="installAppBtn" class="captcha-btn install-btn" style="display:none;">
+                    📱 অ্যাপ ডাউনলোড করুন (Download App)
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="gov-footer">
+        <p>© ২০২৪ গণপ্রজাতন্ত্রী বাংলাদেশ সরকার | All Rights Reserved</p>
+        <p>Web Design: Ministry of ICT</p>
+    </footer>
+
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

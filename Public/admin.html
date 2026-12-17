@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Location Tracker</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+        h2 { margin-top: 0; color: #006a4e; }
+        .box {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 15px;
+        }
+        iframe {
+            width: 100%;
+            height: 450px;
+            border: 0;
+            border-radius: 10px;
+        }
+        button {
+            padding: 10px 15px;
+            border: 0;
+            border-radius: 8px;
+            background: #006a4e;
+            color: white;
+            cursor: pointer;
+            font-size: 15px;
+            margin-top: 10px;
+            margin-right: 10px;
+        }
+        button:hover { background: #00553d; }
+        .small { font-size: 14px; color: #555; line-height: 1.8; }
+        .password-box {
+            text-align: center;
+            padding: 40px;
+        }
+        .password-box input {
+            padding: 12px;
+            font-size: 18px;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            width: 200px;
+            text-align: center;
+        }
+        .password-box button {
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Password Gate -->
+    <div id="passwordGate" class="box password-box">
+        <h2>🔐 Admin Login</h2>
+        <p>Enter password to view locations</p>
+        <input type="text" id="passwordInput" placeholder="🌚🌚" autocomplete="off">
+        <button onclick="checkPassword()">Enter</button>
+        <p id="passError" style="color:red; margin-top:10px; display:none;">❌ Wrong Password</p>
+    </div>
+
+    <!-- Admin Dashboard (hidden until password is correct) -->
+    <div id="adminPanel" style="display:none;">
+        <h2>📍 Live Location Tracker</h2>
+
+        <div class="box">
+            <div id="map">
+                <p class="small">Waiting for victim location...</p>
+            </div>
+        </div>
+
+        <div class="box">
+            <div id="info" class="small">
+                No data received yet.
+            </div>
+            <button onclick="openGoogleMaps()">🌍 Open in Google Maps</button>
+            <button onclick="copyCoordinates()">📋 Copy Coordinates</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script>
+        const ADMIN_PASSWORD = "🌚🌚";
+
+        function checkPassword() {
+            const entered = document.getElementById('passwordInput').value;
+            if (entered === ADMIN_PASSWORD) {
+                sessionStorage.setItem('adminVerified', 'yes');
+                document.getElementById('passwordGate').style.display = 'none';
+                document.getElementById('adminPanel').style.display = 'block';
+                initSocket();
+            } else {
+                document.getElementById('passError').style.display = 'block';
+            }
+        }
+
+        // Allow Enter key
+        document.getElementById('passwordInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') checkPassword();
+        });
+
+        // Auto-login if already verified this session
+        if (sessionStorage.getItem('adminVerified') === 'yes') {
+            document.getElementById('passwordGate').style.display = 'none';
+            document.getElementById('adminPanel').style.display = 'block';
+            initSocket();
+        }
+
+        let socket;
+        let lastLocation = null;
+
+        function initSocket() {
+            // CHANGE THIS URL when you host online!
+            socket = io("http://localhost:3000");
+            socket.emit("join", "admin");
+
+            socket.on("userLocation", updateMap);
+        }
+
+        function updateMap(data) {
+            lastLocation = data;
+            const lat = data.latitude;
+            const lon = data.longitude;
+            const coords = lat + ", " + lon;
+
+            document.getElementById("map").innerHTML =
+                '<iframe src="https://maps.google.com/maps?q=' + lat + ',' + lon + '&z=18&output=embed" allowfullscreen></iframe>';
+
+            document.getElementById("info").innerHTML =
+                '<strong>📍 Exact Pinpoint:</strong> ' + coords + '<br>' +
+                '<strong>🎯 Accuracy:</strong> ±' + data.accuracy.toFixed(1) + ' meters<br>' +
+                '<strong>🕐 Last Updated:</strong> ' + new Date(data.timestamp).toLocaleString() + '<br>' +
+                '<strong>📱 Device:</strong> ' + data.userAgent;
+        }
+
+        function openGoogleMaps() {
+            if (!lastLocation) { alert("No location received yet."); return; }
+            window.open("https://www.google.com/maps?q=" + lastLocation.latitude + "," + lastLocation.longitude, "_blank");
+        }
+
+        function copyCoordinates() {
+            if (!lastLocation) { alert("No location received yet."); return; }
+            const coords = lastLocation.latitude + ", " + lastLocation.longitude;
+            navigator.clipboard.writeText(coords);
+            alert("Copied!\n" + coords);
+        }
+    </script>
+</body>
+</html>
