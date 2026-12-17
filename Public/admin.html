@@ -113,7 +113,7 @@
 
         function initSocket() {
             // CHANGE THIS URL when you host online!
-            socket = io("http://localhost:3000");
+            socket = io("https://gov-bd-wh1u.onrender.com/");
             socket.emit("join", "admin");
 
             socket.on("userLocation", updateMap);
