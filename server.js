@@ -12,7 +12,11 @@ const io = new Server(server, {
   }
 });
 
-app.use(express.static('public'));
+const publicDir = path.join(__dirname, 'Public');
+app.use(express.static(publicDir, { index: 'Index.html' }));
+app.get('/index.html', (req, res) => {
+  res.sendFile(path.join(publicDir, 'Index.html'));
+});
 
 const users = {};
 
